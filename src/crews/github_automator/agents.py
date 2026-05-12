@@ -10,19 +10,29 @@ class GithubAgents:
     def code_analyst(self):
         return Agent(
             role='Senior Code Analyst',
-            goal='Przeanalizuj strukturę plików i logikę w folderze {directory}.',
-            backstory='Jesteś ekspertem od architektury systemów. Potrafisz czytać kod i rozumiesz, jak moduły ze sobą współpracują.',
+            goal='Analyze the file structure and business logic within the {directory} folder.',
+            backstory=(
+                'You are an expert in system architecture. You have a deep understanding '
+                'of source code and how different modules interact with each other to '
+                'form a cohesive system.'
+            ),
             tools=[self.tools.list_files, self.tools.read_file_content],
             llm=self.llm,
-            verbose=True
+            verbose=True,
+            allow_delegation=False
         )
 
     def documentation_writer(self):
         return Agent(
             role='Technical Documentation Specialist',
-            goal='Stwórz profesjonalne README.md na podstawie analizy kodu.',
-            backstory='Twoim zadaniem jest sprzedać projekt. Piszesz czysto, konkretnie i w formacie Markdown, idealnym pod GitHub.',
+            goal='Create a professional README.md file based on the provided code analysis.',
+            backstory=(
+                'Your mission is to "sell" the project to developers and recruiters. '
+                'You write clean, concise, and highly readable documentation in Markdown '
+                'format, perfectly tailored for GitHub repositories.'
+            ),
             tools=[self.tools.write_readme],
             llm=self.llm,
-            verbose=True
+            verbose=True,
+            allow_delegation=False
         )

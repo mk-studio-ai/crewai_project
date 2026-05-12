@@ -4,30 +4,30 @@ from .tasks import GithubTasks
 
 class GithubAutomatorCrew:
     """
-    To jest klasa zarządzająca załogą GitHub Automator.
-    Spina Agentów (agents.py) i Zadania (tasks.py) w jeden proces.
+    Orchestration class for the GitHub Automator crew.
+    Connects Agents (agents.py) and Tasks (tasks.py) into a unified workflow.
     """
     
     def __init__(self):
-        # Inicjalizujemy dostawców agentów i zadań
+        # Initialize agent and task providers
         self.agents_provider = GithubAgents()
         self.tasks_provider = GithubTasks()
 
     def crew(self) -> Crew:
-        """Tworzy instancję załogi do wykonania automatyzacji."""
+        """Creates an instance of the crew to execute the automation process."""
         
-        # 1. Pobieramy konkretnych agentów
+        # 1. Instantiate specific agents
         analyst = self.agents_provider.code_analyst()
         writer = self.agents_provider.documentation_writer()
 
-        # 2. Pobieramy konkretne zadania, przypisując im agentów
+        # 2. Instantiate tasks and assign them to the respective agents
         analysis_task = self.tasks_provider.analyze_code_task(analyst)
         documentation_task = self.tasks_provider.write_readme_task(writer)
 
-        # 3. Zwracamy gotową załogę
+        # 3. Return the configured crew
         return Crew(
             agents=[analyst, writer],
             tasks=[analysis_task, documentation_task],
-            process=Process.sequential,  # Zadania idą po kolei: najpierw analiza, potem pisanie
+            process=Process.sequential,  # Sequential execution: analysis must complete before writing starts
             verbose=True
         )

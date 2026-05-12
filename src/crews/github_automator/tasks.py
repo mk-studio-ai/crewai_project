@@ -3,8 +3,12 @@ from crewai import Task
 class GithubTasks:
     def analyze_code_task(self, agent):
         return Task(
-            description='Przejrzyj listę plików w {directory}. Wybierz najważniejsze pliki .py, przeczytaj ich zawartość i opisz, co robi ten projekt.',
-            expected_output='Techniczny opis architektury i funkcji projektu.',
+            description=(
+                "Examine the list of files in the {directory} directory. "
+                "Identify the core .py files, analyze their contents, and "
+                "determine the overall purpose and logic of the project."
+            ),
+            expected_output="A detailed technical description of the project's architecture and core functionalities.",
             agent=agent
         )
 
@@ -13,9 +17,9 @@ class GithubTasks:
             description=(
                 "Based on the analysis provided by the Code Analyst, write a professional "
                 "and technical README.md file for the project. "
-                "CRITICAL: The entire README.md MUST be written in English. " # Wymuszenie angielskiego
-                "Use a clean, modern structure, include installation steps, and explain the "
-                "agentic architecture of this project."
+                "CRITICAL: The entire README.md MUST be written in English. "
+                "Use a clean, modern structure, include clear installation steps, and "
+                "explain the agentic orchestration architecture of this project."
             ),
             expected_output="A complete, professional README.md file written in English.",
             agent=agent,
