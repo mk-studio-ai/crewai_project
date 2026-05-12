@@ -32,3 +32,16 @@ class FileManagerTools:
             return f"README has been successfully saved to {output_path}"
         except Exception as e:
             return f"Error saving README: {e}"
+        
+    @tool("get_git_changes")
+    def get_git_changes(placeholder: str = None):
+        """Fetches the git diff of the current changes to see what has been modified."""
+        import subprocess
+        try:
+            # Pobiera zmiany, które nie zostały jeszcze scommitowane (staged i unstaged)
+            result = subprocess.check_output(["git", "diff", "HEAD"], stderr=subprocess.STDOUT).decode("utf-8")
+            if not result:
+                return "No changes detected since the last commit."
+            return result
+        except Exception as e:
+            return f"Error fetching git diff: {e}"

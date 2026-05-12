@@ -4,24 +4,23 @@ class GithubTasks:
     def analyze_code_task(self, agent):
         return Task(
             description=(
-                "Examine the list of files in the {directory} directory. "
-                "Identify the core .py files, analyze their contents, and "
-                "determine the overall purpose and logic of the project."
+                "Use the 'get_git_changes' tool to analyze the current modifications in the code. "
+                "Identify which functions, classes, or logic were changed, added, or removed. "
+                "Explain the purpose of these specific changes."
             ),
-            expected_output="A detailed technical description of the project's architecture and core functionalities.",
+            expected_output="A technical summary of the recent code changes and their impact on the project.",
             agent=agent
         )
 
     def write_readme_task(self, agent):
         return Task(
             description=(
-                "Based on the analysis provided by the Code Analyst, write a professional "
-                "and technical README.md file for the project. "
-                "CRITICAL: The entire README.md MUST be written in English. "
-                "Use a clean, modern structure, include clear installation steps, and "
-                "explain the agentic orchestration architecture of this project."
+                "Based on the analysis of the recent changes, write a 'Changelog' or 'Recent Updates' "
+                "section for the README.md. "
+                "Ensure the documentation reflects the NEW state of the project. "
+                "CRITICAL: Write in professional English."
             ),
-            expected_output="A complete, professional README.md file written in English.",
+            expected_output="An updated README.md or a professional Changelog entry summarizing the latest changes.",
             agent=agent,
-            output_file="output/README.md"
+            output_file="output/CHANGELOG.md" # Możesz zmienić na README.md, jeśli wolisz nadpisywać główny plik
         )
